@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Next-Quarter Groundwater Depth Visualization and Forecasting at CGWB Monitoring Wells</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.72in 0.65in 0.75in 0.65in;
+  }
+  body {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 9.5pt;
+    line-height: 1.32;
+    color: #111;
+    margin: 0;
+    padding: 0;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 14pt;
+  }
+  h1.title {
+    font-size: 18pt;
+    font-weight: bold;
+    line-height: 1.18;
+    margin: 0 0 8pt 0;
+  }
+  .authors {
+    font-size: 10pt;
+    margin-bottom: 4pt;
+  }
+  .affil {
+    font-size: 9pt;
+    font-style: italic;
+    color: #333;
+  }
+  .two-col {
+    column-count: 2;
+    column-gap: 18pt;
+    text-align: justify;
+  }
+  .abstract-block {
+    margin-bottom: 10pt;
+  }
+  .abstract-block b {
+    font-style: italic;
+  }
+  h2 {
+    font-size: 10pt;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    margin: 12pt 0 5pt 0;
+    letter-spacing: 0.3pt;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 9.5pt;
+    font-weight: bold;
+    font-style: italic;
+    margin: 8pt 0 3pt 0;
+    break-after: avoid;
+  }
+  p {
+    margin: 0 0 6pt 0;
+    text-indent: 1em;
+  }
+  p.noindent {
+    text-indent: 0;
+  }
+  ol, ul {
+    margin: 4pt 0 6pt 0;
+    padding-left: 16pt;
+  }
+  li {
+    margin-bottom: 3pt;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8pt 0 10pt 0;
+    font-size: 7.8pt;
+    break-inside: avoid;
+  }
+  caption, .tbl-cap {
+    font-size: 8pt;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 4pt;
+    font-weight: bold;
+  }
+  th, td {
+    border-top: 0.7pt solid #333;
+    border-bottom: 0.7pt solid #333;
+    padding: 2.5pt 3pt;
+    text-align: left;
+  }
+  th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+  }
+  .num {
+    text-align: right;
+  }
+  figure {
+    margin: 8pt 0 10pt 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    border: 0.4pt solid #ddd;
+  }
+  figcaption {
+    font-size: 7.8pt;
+    text-align: left;
+    margin-top: 3pt;
+    color: #222;
+  }
+  .span-all {
+    column-span: all;
+    margin: 8pt 0 10pt 0;
+    break-inside: avoid;
+  }
+  .refs {
+    font-size: 8pt;
+    line-height: 1.25;
+  }
+  .refs p {
+    text-indent: -1.4em;
+    padding-left: 1.4em;
+    margin-bottom: 3pt;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1 class="title">Next-Quarter Groundwater Depth Visualization and Forecasting at CGWB Monitoring Wells: A Chhattisgarh-Focused Multi-Protocol Study</h1>
+  <div class="authors">[Author Name 1], [Author Name 2]</div>
+  <div class="affil">[Department, Institution, City, Country] &middot; [email@institution.edu]</div>
+</div>
+
+<div class="two-col">
+  <div class="abstract-block">
+    <p class="noindent"><b>Abstract—</b>Groundwater monitoring records from the Central Ground Water Board (CGWB) are widely used for regional water-resource assessment, yet forecasting studies often evaluate models on random splits that leak station identity or future seasonal context. We build an end-to-end visualization and forecasting pipeline across 19,541 quarterly manual records (2021–2024) from 3,310 wells in four Indian states—Chhattisgarh, Jammu &amp; Kashmir, Rajasthan, and Tripura—with a primary focus on Chhattisgarh's 25-district network (8,196 records, 1,399 wells). We address five gaps in earlier drafts: (1) geospatial and hydrological-season visualizations, (2) a delta-target (&Delta;y = y<sub>t+1</sub> &minus; y<sub>t</sub>) formulation with MAE-loss gradient boosting, (3) an expanded chronological split (Protocol A2, training prior to 2023) alongside unseen-station (B, C) and unseen-district (D) holdouts, (4) 80% quantile prediction intervals, and (5) an interactive six-tab dashboard. Across protocols, persistence alone achieves R<sup>2</sup> &approx; 0.94 due to large cross-well depth differences, making MAE skill the informative metric. In Chhattisgarh, machine learning models consistently outperform persistence across every regime. Overall, tuning HistGradientBoostingRegressor on delta targets with MAE loss cuts error by 14.9% in Protocol A2 (2.246 m vs. 2.639 m), 29.9% in Protocol B (1.503 m vs. 2.144 m), and 27.4% in unseen-district transfer (Protocol D: 1.550 m vs. 2.134 m). Under the strictest unseen-station future split (Protocol C), gains narrow to 3.4%–4.4%, and uncalibrated 80% quantile intervals undercover future shifts (30.4% in Chhattisgarh, 51.9% in Rajasthan), underscoring the need for longer training histories and conformal calibration.</p>
+  </div>
+
+  <p class="noindent"><b><i>Index Terms—</i></b>Groundwater depth forecasting, CGWB, Chhattisgarh, spatial block validation, delta-target gradient boosting, quantile prediction intervals, data visualization.</p>
+
+  <h2>I. Introduction</h2>
+  <p>Manual monitoring wells operated by the Central Ground Water Board (CGWB) track seasonal fluctuations in India's groundwater table in metres below ground level (m bgl), where larger positive values indicate a deeper water table. Accurate short-term (next-quarter) forecasts support local water budgeting, particularly in states like Chhattisgarh where shallow-to-moderate aquifers (median 4.32 m bgl) respond strongly to monsoon recharge and post-monsoon agricultural extraction.</p>
+  <p>Machine learning (ML) benchmarks in hydrology often evaluate tree ensembles using random train/test splits. When observations from the same well or the same calendar quarter appear in both training and test sets, reported accuracy overstates real-world generalization to new wells or future seasons [1]. Prior drafts of this study established a three-protocol evaluation (Protocols A, B, and C) using default Random Forest and Histogram Gradient Boosting models, but left key visualization, target-formulation, district-transfer, and uncertainty gaps unresolved.</p>
+  <p>This work completes the pipeline with four contributions:</p>
+  <ol>
+    <li><b>Geospatial and Hydrological Visualization:</b> Publication-grade (300 DPI) maps across 3,310 wells, sampling coverage heatmaps, seasonal recharge/drawdown profiles, and a 25-district Chhattisgarh deep dive.</li>
+    <li><b>Delta-Target Modeling:</b> Reformulating the target as quarterly depth change (&Delta;y = y<sub>t+1</sub> &minus; y<sub>t</sub>) with MAE-loss gradient boosting and comparing against Random Forest, Extra Trees, and Ridge baselines.</li>
+    <li><b>Expanded Temporal and District-Blocked Protocols:</b> Adding Protocol A2 (training &lt; 2023, testing &ge; 2023) and Protocol D (20% unseen-district spatial holdout per state).</li>
+    <li><b>Uncertainty and Explainability Diagnostics:</b> Evaluating 80% quantile prediction intervals and permutation feature importance under Protocol C.</li>
+  </ol>
+
+  <h2>II. Data and Preprocessing</h2>
+  <p>We combine four CGWB quarterly manual CSV files covering January 2021 to August 2024 (19,541 total records; 289 missing water levels; no duplicate station-date pairs). Because station names repeat across districts, each well is uniquely keyed by state, district, station name, and rounded coordinates (latitude and longitude to 4 decimal places). Table I summarizes the dataset by state.</p>
+
+  <div class="tbl-cap">Table I. Data Summary by State (Descriptive, Not Area-Weighted)</div>
+  <table>
+    <thead>
+      <tr>
+        <th>State</th><th class="num">Records</th><th class="num">Stations</th><th class="num">Districts</th><th class="num">Median (m)</th><th class="num">Mean (m)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Chhattisgarh</td><td class="num">8,196</td><td class="num">1,399</td><td class="num">25</td><td class="num">4.32</td><td class="num">5.25</td></tr>
+      <tr><td>Rajasthan</td><td class="num">8,929</td><td class="num">1,487</td><td class="num">34</td><td class="num">12.13</td><td class="num">21.91</td></tr>
+      <tr><td>Jammu &amp; Kashmir</td><td class="num">1,647</td><td class="num">282</td><td class="num">11</td><td class="num">2.92</td><td class="num">4.45</td></tr>
+      <tr><td>Tripura</td><td class="num">480</td><td class="num">142</td><td class="num">8</td><td class="num">3.23</td><td class="num">4.35</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="outputs/figures/02_geospatial_station_map.png" alt="Geospatial station map">
+    <figcaption>Fig. 1. Geospatial distribution of all 3,310 CGWB monitoring wells colored by log(1 + median depth) and Rajasthan's west-to-east depth gradient.</figcaption>
+  </figure>
+
+  <p>Observations within each station are sorted chronologically. Each row pairs the current reading (<code>lag_1</code>) with the station's next reading (<code>target</code>) provided the interval lies between 60 and 150 days (mean 88.3 days, SD 25.0 days). This yields <b>11,894 eligible forecasting pairs</b> across <b>2,524 stations</b>. Causal predictors computed at prediction time include <code>lag_1</code>, <code>lag_2</code>, <code>lag_3</code>, 4-observation rolling mean and standard deviation, recent changes (<code>delta_1</code>, <code>delta_2</code>), expanding station anomaly, cyclical month encodings (<code>month_sin</code>, <code>month_cos</code>), calendar fields, coordinates, state, and district.</p>
+
+  <h2>III. Methodology</h2>
+  <h3>A. Models</h3>
+  <p>We compare seven approaches: (1) <b>Persistence Baseline</b> (&ycirc;<sub>t+1</sub> = y<sub>t</sub>); (2) <b>Ridge Regression (Delta)</b> predicting &Delta;y; (3) <b>Random Forest (Level)</b> [2] with 200 trees, max depth 18, min leaf size 2; (4) <b>Extra Trees (Level)</b> with 200 randomized trees; (5) <b>HistGB (Level)</b> [3] with 300 iterations, learning rate 0.05, 31 leaves, L2=1.0; (6) <b>HistGB (Delta)</b> predicting &Delta;y; and (7) <b>Tuned HistGB-MAE (Delta)</b> using L1 (<code>absolute_error</code>) loss, 400 iterations, learning rate 0.03, 23 leaves, min leaf 30, and L2=5.0.</p>
+
+  <h3>B. Evaluation Protocols and Uncertainty</h3>
+  <p>Five protocols test distinct generalization regimes (B, C, and D repeated over 5 random seeds):</p>
+  <ul>
+    <li><b>Protocol A (Future &ge; 2022, Seen):</b> Train &lt; Jan 2022 (1,539 pairs); test &ge; 2022 (8,791 pairs).</li>
+    <li><b>Protocol A2 (Future &ge; 2023, Seen):</b> Train &lt; Jan 2023; test &ge; 2023 (3,310 pairs across 1,498 stations).</li>
+    <li><b>Protocol B (Unseen Stations, All Dates):</b> Withhold 20% of stations per state (~2,376 test pairs, 504 stations).</li>
+    <li><b>Protocol C (Unseen Stations + Future &ge; 2022):</b> Train on non-withheld stations &lt; 2022; test on withheld stations &ge; 2022 (~1,758 test pairs, 490 stations).</li>
+    <li><b>Protocol D (Unseen Districts, All Dates):</b> Withhold 20% of districts per state (~2,324 test pairs, 481 stations) to test spatial transfer across administrative boundaries.</li>
+  </ul>
+  <p>We report MAE, RMSE, R<sup>2</sup>, and <b>MAE Skill</b> (1 &minus; MAE<sub>model</sub> / MAE<sub>persistence</sub>). For Protocol C (split 0), we also fit quantile <code>HistGradientBoostingRegressor</code> models (&alpha; = 0.10, 0.90) on <code>target_delta</code> to construct 80% prediction intervals and compute permutation feature importance.</p>
+
+  <h2>IV. Results</h2>
+  <h3>A. Multi-Protocol Performance</h3>
+  <div class="tbl-cap">Table II. Overall Forecast Error Across Five Protocols</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Protocol</th><th>Model</th><th class="num">MAE (m)</th><th class="num">RMSE (m)</th><th class="num">R<sup>2</sup></th><th class="num">Skill</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>A (&ge;2022)</td><td>Persistence</td><td class="num">2.451</td><td class="num">4.731</td><td class="num">0.940</td><td class="num">0.000</td></tr>
+      <tr><td>A</td><td>Extra Trees (Level)</td><td class="num"><b>2.294</b></td><td class="num"><b>4.354</b></td><td class="num"><b>0.949</b></td><td class="num"><b>+0.064</b></td></tr>
+      <tr><td>A</td><td>Random Forest (Level)</td><td class="num">2.327</td><td class="num">4.380</td><td class="num">0.948</td><td class="num">+0.050</td></tr>
+      <tr><td>A2 (&ge;2023)</td><td>Persistence</td><td class="num">2.639</td><td class="num">5.894</td><td class="num">0.928</td><td class="num">0.000</td></tr>
+      <tr><td>A2</td><td><b>Tuned HistGB-MAE (Delta)</b></td><td class="num"><b>2.246</b></td><td class="num">5.450</td><td class="num">0.938</td><td class="num"><b>+0.149</b></td></tr>
+      <tr><td>A2</td><td>Extra Trees (Level)</td><td class="num">2.466</td><td class="num"><b>5.360</b></td><td class="num"><b>0.940</b></td><td class="num">+0.066</td></tr>
+      <tr><td>B (unseen)</td><td>Persistence</td><td class="num">2.144</td><td class="num">4.120</td><td class="num">0.948</td><td class="num">0.000</td></tr>
+      <tr><td>B</td><td><b>Tuned HistGB-MAE (Delta)</b></td><td class="num"><b>1.503</b></td><td class="num"><b>3.380</b></td><td class="num"><b>0.965</b></td><td class="num"><b>+0.299</b></td></tr>
+      <tr><td>C (strictest)</td><td>Persistence</td><td class="num">2.451</td><td class="num">4.561</td><td class="num">0.940</td><td class="num">0.000</td></tr>
+      <tr><td>C</td><td>Extra Trees (Level)</td><td class="num"><b>2.344</b></td><td class="num"><b>4.229</b></td><td class="num"><b>0.949</b></td><td class="num"><b>+0.044</b></td></tr>
+      <tr><td>C</td><td>Random Forest (Level)</td><td class="num">2.367</td><td class="num">4.261</td><td class="num">0.948</td><td class="num">+0.034</td></tr>
+      <tr><td>C</td><td>Tuned HistGB-MAE (Delta)</td><td class="num">2.368</td><td class="num">4.439</td><td class="num">0.943</td><td class="num">+0.034</td></tr>
+      <tr><td>D (district)</td><td>Persistence</td><td class="num">2.134</td><td class="num">4.418</td><td class="num">0.821</td><td class="num">0.000</td></tr>
+      <tr><td>D</td><td><b>Tuned HistGB-MAE (Delta)</b></td><td class="num"><b>1.550</b></td><td class="num">3.745</td><td class="num">0.874</td><td class="num"><b>+0.274</b></td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="outputs/figures/06_protocol_model_comparison.png" alt="Protocol model comparison">
+    <figcaption>Fig. 2. MAE and MAE Skill vs. Persistence across Protocols A, A2, B, C, and D.</figcaption>
+  </figure>
+
+  <h3>B. Chhattisgarh Focus and Uncertainty</h3>
+  <p>In Protocol C (split 0), Chhattisgarh (n = 596) shows clear ML gains over Persistence (2.318 m &rarr; 2.028 m for Random Forest, 2.195 m for Tuned HistGB-MAE Delta), as does Jammu &amp; Kashmir (n = 122, 1.536 m &rarr; 1.292 m). By contrast, in Rajasthan (n = 996), level-based Random Forest degrades relative to Persistence (2.661 m vs. 2.538 m), whereas Tuned HistGB-MAE (Delta) still achieves a slight improvement (2.492 m).</p>
+
+  <figure>
+    <img src="outputs/figures/11_chhattisgarh_district_deepdive.png" alt="Chhattisgarh 25-district deep dive">
+    <figcaption>Fig. 3. Chhattisgarh 25-district profile: median depth &amp; IQR, Pre- vs. Post-Monsoon swing, and Protocol C MAE.</figcaption>
+  </figure>
+
+  <p>Uncalibrated 80% quantile prediction intervals trained on 2021 data substantially under-cover future observations in Protocol C: empirical coverage is <b>30.4% in Chhattisgarh</b> (median width 1.451 m), <b>38.5% in Jammu &amp; Kashmir</b> (1.524 m), <b>51.9% in Rajasthan</b> (2.813 m), and <b>22.2% in Tripura</b> (1.095 m). Permutation importance on Protocol C ranks <code>lag_1</code> (0.0730), <code>delta_1</code> (0.0440), <code>lat</code> (0.0263), and <code>anomaly_vs_station</code> (0.0247) as the strongest predictors.</p>
+
+  <figure>
+    <img src="outputs/figures/08_delta_target_vs_level_scatter.png" alt="Level vs Delta scatter">
+    <figcaption>Fig. 4. Level R<sup>2</sup> (0.95) vs. actual quarterly change (&Delta;) prediction in Protocol C.</figcaption>
+  </figure>
+
+  <h2>V. Discussion and Limitations</h2>
+  <p><b>Training Window Length Drives Delta-Model Skill:</b> When trained on only 8 months of 2021 data (Protocols A and C), gradient boosting cannot observe a full multi-year cycle, limiting skill to ~3.4%–4.5%. When given two years of history (Protocol A2), Tuned HistGB-MAE (Delta) improves by <b>14.9%</b> over persistence.</p>
+  <p><b>Spatial Transfer vs. Temporal Shift:</b> Strong performance in Protocol D (+27.4%) demonstrates that models transfer across unseen districts when seasonal conditions overlap, whereas unseen future periods (Protocol C) remain challenging without exogenous weather covariates.</p>
+  <p><b>Missing Physical Covariates:</b> CGWB manual records omit gridded rainfall, temperature, pumping, and aquifer lithology. Incorporating antecedent monsoon rainfall and conformal interval calibration are the most direct next steps.</p>
+
+  <h2>VI. Conclusion</h2>
+  <p>By adding geospatial and seasonal visualizations, delta-target gradient boosting, expanded temporal and district-blocked protocols, and uncertainty diagnostics, this work turns an incomplete exploratory notebook into a reproducible groundwater forecasting system. In Chhattisgarh's 25-district monitoring network, ML models consistently beat persistence, and delta-target MAE optimization reduces forecast error by up to 29.9% in spatial holdouts and 14.9% in expanded temporal splits.</p>
+
+  <h2>References</h2>
+  <div class="refs">
+    <p>[1] D. R. Roberts <i>et al.</i>, "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure," <i>Ecography</i>, vol. 40, no. 8, pp. 913–929, Aug. 2017.</p>
+    <p>[2] L. Breiman, "Random forests," <i>Mach. Learn.</i>, vol. 45, no. 1, pp. 5–32, Oct. 2001.</p>
+    <p>[3] J. H. Friedman, "Greedy function approximation: A gradient boosting machine," <i>Ann. Statist.</i>, vol. 29, no. 5, pp. 1189–1232, Oct. 2001.</p>
+    <p>[4] Central Ground Water Board (CGWB), Ministry of Jal Shakti, Government of India, "Quarterly manual groundwater level data for Jammu &amp; Kashmir, Chhattisgarh, Tripura and Rajasthan, 2021–2024."</p>
+  </div>
+</div>
+
+</body>
+</html>

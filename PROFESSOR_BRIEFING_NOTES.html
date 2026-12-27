@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Professor Briefing Notes: CGWB Groundwater Visualization & Forecasting</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.7in 0.75in;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #1a1a1a;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 16pt;
+    color: #0b3c5d;
+    border-bottom: 2px solid #0b3c5d;
+    padding-bottom: 6pt;
+    margin-bottom: 8pt;
+  }
+  .meta {
+    font-size: 9.5pt;
+    color: #444;
+    background: #f4f7fa;
+    padding: 8pt 12pt;
+    border-left: 3px solid #1b9e77;
+    margin-bottom: 14pt;
+  }
+  h2 {
+    font-size: 12pt;
+    color: #0b3c5d;
+    margin-top: 16pt;
+    margin-bottom: 6pt;
+    break-after: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8pt 0 12pt 0;
+    font-size: 8.8pt;
+    break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 6pt 8pt;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #0b3c5d;
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+  ol, ul {
+    margin: 4pt 0 10pt 0;
+    padding-left: 18pt;
+  }
+  li {
+    margin-bottom: 6pt;
+  }
+  code {
+    background: #f1f5f9;
+    padding: 1pt 4pt;
+    border-radius: 3px;
+    font-size: 8.8pt;
+  }
+  .qa {
+    background: #f9fafb;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 8pt 12pt;
+    margin-bottom: 8pt;
+    break-inside: avoid;
+  }
+  .qa strong.q {
+    color: #0b3c5d;
+  }
+</style>
+</head>
+<body>
+
+<h1>Professor Briefing Notes: Project Gaps, Improvements &amp; Defense Guide</h1>
+
+<div class="meta">
+  <strong>Project:</strong> Groundwater Depth Visualization and Next-Quarter Forecasting across Four Indian States (Primary Focus: <strong>Chhattisgarh</strong>)<br>
+  <strong>Dataset:</strong> CGWB Quarterly Manual Groundwater Levels (2021–2024) — 19,541 records, 3,310 stations, 78 districts (8,196 records and 1,399 stations in Chhattisgarh).
+</div>
+
+<h2>1. Why the Original Project Was Incomplete (Research &amp; Visualization Gaps)</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:24%;">Gap in Original Draft</th>
+      <th style="width:36%;">Why It Mattered</th>
+      <th style="width:40%;">How We Resolved It</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>No Geospatial Visualization</strong></td>
+      <td>Dataset has <code>Latitude</code>, <code>Longitude</code>, and <code>District</code> for 3,310 wells, yet no spatial map existed.</td>
+      <td>Built static 300 DPI spatial maps (<code>02_geospatial_station_map.png</code>) + interactive Plotly well maps in <code>app.py</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>No Seasonal / Temporal Plots</strong></td>
+      <td>Quarterly groundwater levels are driven by monsoon recharge vs. pre-monsoon drawdown, which was invisible.</td>
+      <td>Added hydrological season comparisons, &Delta;-depth boxplots, sampling coverage heatmaps, and multi-year trajectories.</td>
+    </tr>
+    <tr>
+      <td><strong>Level R&sup2; Illusion</strong></td>
+      <td>Persistence gets R&sup2; &approx; 0.94 just because wells range from 0–148 m, hiding actual change-prediction skill.</td>
+      <td>Introduced <strong>Delta-Target models</strong> (&Delta;&#770;y = y&#770;<sub>t+1</sub> &minus; y<sub>t</sub>) + MAE-loss tuned <code>HistGradientBoosting</code> and &Delta;-vs-&Delta; scatter diagnostics.</td>
+    </tr>
+    <tr>
+      <td><strong>Short Train Window &amp; District Leakage</strong></td>
+      <td>Protocol A trained on only 8 months (&lt;2022), and station holdouts still leaked district context.</td>
+      <td>Added <strong>Protocol A2</strong> (train &lt;2023, test &ge;2023) and <strong>Protocol D (Unseen Districts)</strong> spatial block CV.</td>
+    </tr>
+    <tr>
+      <td><strong>No Uncertainty or Explainability</strong></td>
+      <td>Point forecasts alone give no risk bounds; no feature importance or error-hotspot breakdown existed.</td>
+      <td>Added <strong>80% Quantile Prediction Intervals</strong>, <strong>Permutation Feature Importance</strong>, and <strong>District Error Hotspots</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Primary Focus (Chhattisgarh) Buried</strong></td>
+      <td>Chhattisgarh has 1,399 wells across 25 districts where ML actually beats persistence strongly, but it wasn't highlighted.</td>
+      <td>Built a dedicated <strong>Chhattisgarh Deep-Dive</strong> tab in <code>app.py</code> (with live station forecaster) + <code>11_chhattisgarh_district_deepdive.png</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2. Key Results to Present to Your Professor</h2>
+<ol>
+  <li><strong>Chhattisgarh Is Where ML Adds the Most Value:</strong> Chhattisgarh accounts for <strong>8,196 records</strong> across <strong>1,399 stations</strong> and <strong>25 districts</strong> (median depth <strong>4.32 m bgl</strong>). Unlike Rajasthan (deep, heavy-tailed wells up to 148 m where persistence is hard to beat), ML cuts error substantially in Chhattisgarh across every protocol (e.g., Protocol B: Persistence <code>2.187 m</code> &rarr; Gradient Boosting <code>1.293 m</code>; Protocol C: Persistence <code>2.593 m</code> &rarr; Random Forest <code>2.257 m</code>).</li>
+  <li><strong>Delta-Target + MAE Tuning Unlocks Strong Gains with &ge; 2 Years of Training (Protocol A2):</strong> Expanding training from &lt;2022 (Protocol A, 8 months) to &lt;2023 (Protocol A2) lifts <code>Tuned HistGB-MAE (Delta)</code> from <strong>+4.5%</strong> to <strong>+14.9% MAE skill</strong> over persistence (<code>2.246 m</code> vs <code>2.639 m</code>).</li>
+  <li><strong>Unseen Districts (Protocol D) vs. Future Unseen Stations (Protocol C):</strong> Spatial transfer to completely unseen districts works well when seasonal context is shared (<code>Tuned HistGB-MAE (Delta)</code> achieves <strong>1.550 m MAE, +27.4% skill</strong>). Combined spatial + future temporal transfer (Protocol C) remains the hardest regime (<strong>+3.4% to +4.4% skill</strong>).</li>
+  <li><strong>Uncalibrated Quantile Intervals Undercover Future Shifts:</strong> 80% Quantile PIs trained only on 2021 data achieve <strong>30.4% coverage in Chhattisgarh</strong> and <strong>51.9% in Rajasthan</strong>, proving that conformal calibration is required under temporal shift.</li>
+  <li><strong>What Drives Predictions:</strong> Top permutation features on Protocol C are <code>lag_1</code> (0.073), <code>delta_1</code> (0.044), <code>lat</code> (0.026), and <code>anomaly_vs_station</code> (0.025).</li>
+</ol>
+
+<h2>3. Likely Professor Questions &amp; Concise Answers</h2>
+<div class="qa">
+  <strong class="q">Q: Is 4 states enough, or do you need all-India data?</strong><br>
+  <strong>A:</strong> For our objective—benchmarking spatial/temporal visualization and forecasting across diverse regimes with a primary focus on Chhattisgarh—19,541 records across 3,310 wells is sufficient. The real bottleneck is temporal length (2021–2024), not state count; Tripura (480 records) is explicitly treated as a small-sample contrast case.
+</div>
+<div class="qa">
+  <strong class="q">Q: Why is R&sup2; ~0.94 even for the Persistence baseline?</strong><br>
+  <strong>A:</strong> Because between-well depth variance (0 m to 148 m) dominates total variance. That is why we report <strong>MAE in metres</strong>, <strong>MAE Skill vs. Persistence</strong>, and <strong>&Delta;-prediction scatter plots</strong> (<code>08_delta_target_vs_level_scatter.png</code>).
+</div>
+<div class="qa">
+  <strong class="q">Q: Why didn't you include rainfall or pumping data?</strong><br>
+  <strong>A:</strong> CGWB manual CSVs only record water depth and coordinates. We explicitly document this as a limitation and show how far lagged well history + spatial/seasonal features can go without external covariates.
+</div>
+
+</body>
+</html>
